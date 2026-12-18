@@ -20,6 +20,9 @@ they are typically relative to the APK's asset directory (though can
 also access internal data via ``user://`` paths, or load resources over
 HTTP using ``http://`` paths).
 
+.. note:: On PC, these functions are limited to working with files in the
+          internal data directory.
+
 .. function:: knWriteFile(path: string, content: string): true
 
    Write a file with the given contents, which may contain embedded zeros.

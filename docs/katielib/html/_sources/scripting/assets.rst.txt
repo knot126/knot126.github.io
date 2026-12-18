@@ -27,6 +27,8 @@ Assets
    manager. It will always use the real asset directory's contents.
 
    Raises an error when any error is encountered.
+   
+   *Availability: Android*
 
    .. version-added:: 17
       

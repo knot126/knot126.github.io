@@ -172,7 +172,7 @@
           <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
         </button>
       </div>
-      <label class="toc-overlay-icon toc-header-icon no-toc" for="__toc">
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
         <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
       </label>
     </div>
@@ -236,13 +236,142 @@
               <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
             </button>
           </div>
-          <label class="toc-overlay-icon toc-content-icon no-toc" for="__toc">
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
             <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
           </label>
         </div>
         <article role="main" id="furo-main-content">
           <section id="leaf-elf-loader">
 <h1>Leaf ELF Loader<a class="headerlink" href="#leaf-elf-loader" title="Link to this heading">¶</a></h1>
+<p>Leaf is a loader for ELF executables, primarily meant for mod loaders.</p>
+<section id="setting-up-leaf">
+<h2>Setting Up Leaf<a class="headerlink" href="#setting-up-leaf" title="Link to this heading">¶</a></h2>
+<section id="for-gnu-linux-and-android">
+<h3>For GNU/Linux and Android<a class="headerlink" href="#for-gnu-linux-and-android" title="Link to this heading">¶</a></h3>
+<p>For GNU/Linux, Android and other UNIX-like operating systems, you can use Leaf
+like any other single header library.</p>
+</section>
+<section id="for-windows">
+<h3>For Windows<a class="headerlink" href="#for-windows" title="Link to this heading">¶</a></h3>
+<p>On Windows you will need to either include your own <code class="docutils literal notranslate"><span class="pre">elf.h</span></code> or use the
+<a class="reference internal" href="#c.LEAF_INCLUDE_ELF_HEADER" title="LEAF_INCLUDE_ELF_HEADER"><code class="xref c c-macro docutils literal notranslate"><span class="pre">LEAF_INCLUDE_ELF_HEADER</span></code></a> macro and copy <code class="docutils literal notranslate"><span class="pre">leaf_elf.h</span></code> alongside
+Leaf itself. For example:</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cp">#define LEAF_INCLUDE_ELF_HEADER</span>
+<span class="cp">#define LEAF_IMPLEMENTATION</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"leaf.h"</span>
+</pre></div>
+</div>
+<p>Note that MSVC is <strong>not supported</strong> since it cannot generate function calls
+using the System V calling convention on x86 and x86_64.</p>
+</section>
+</section>
+<section id="supported-platforms">
+<h2>Supported Platforms<a class="headerlink" href="#supported-platforms" title="Link to this heading">¶</a></h2>
+<p>Leaf is supported primarily on Android, where it was initially invented to
+bypass restrictions on code modification in newer versions for mod loaders
+on aarch32 and aarch64. Since then, it has gained support for GNU/Linux and even
+Windows as well as support for loading on x86 and amd64.</p>
+<p>Please note that the support for Windows is limited by design, and you will
+have to provide your own compatibility layer for your binary. Also note that
+Android and GNU/Linux binaries are not compatible without a compatiblity layer,
+even if they are compiled on the same architecture.</p>
+</section>
+<section id="configuration">
+<h2>Configuration<a class="headerlink" href="#configuration" title="Link to this heading">¶</a></h2>
+<p>You can use these macros to configure Leaf.</p>
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.LEAF_NO_LOGGING">
+<span class="sig-name descname"><span class="n"><span class="pre">LEAF_NO_LOGGING</span></span></span><a class="headerlink" href="#c.LEAF_NO_LOGGING" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Disable Leaf’s debug logging.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.LEAF_INCLUDE_ELF_HEADER">
+<span class="sig-name descname"><span class="n"><span class="pre">LEAF_INCLUDE_ELF_HEADER</span></span></span><a class="headerlink" href="#c.LEAF_INCLUDE_ELF_HEADER" title="Link to this definition">¶</a><br /></dt>
+<dd><p>This will cause Leaf to <code class="docutils literal notranslate"><span class="pre">#include</span> <span class="pre">&quot;leaf_elf.h&quot;</span></code> on platforms where there is
+no system <code class="docutils literal notranslate"><span class="pre">elf.h</span></code>. Note that leaf_elf.h should be copied alongside leaf.h in
+this case.</p>
+</dd></dl>
+
+<dl class="c macro">
+<dt class="sig sig-object c" id="c.LEAF_NO_STDIO">
+<span class="sig-name descname"><span class="n"><span class="pre">LEAF_NO_STDIO</span></span></span><a class="headerlink" href="#c.LEAF_NO_STDIO" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Disables functions that require the standard IO library to be present.</p>
+</dd></dl>
+
+</section>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafInit">
+<span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafInit</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">LeafParams</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">params</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafInit" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Create and configure a Leaf context. <span class="c-expr sig sig-inline c"><a class="reference internal" href="#c.LeafInit" title="params"><span class="n">params</span></a></span> may be <span class="c-expr sig sig-inline c"><span class="n">NULL</span></span>.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafLoadFromBuffer">
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafLoadFromBuffer</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">contents</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">length</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafLoadFromBuffer" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Load an ELF from a buffer containing its contents.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafLoadFromFile">
+<span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafLoadFromFile</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">path</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafLoadFromFile" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Load an ELF from a file.</p>
+<div class="admonition-availability admonition">
+<p class="admonition-title">Availability</p>
+<p>This function is not available if <a class="reference internal" href="#c.LEAF_NO_STDIO" title="LEAF_NO_STDIO"><code class="xref c c-macro docutils literal notranslate"><span class="pre">LEAF_NO_STDIO</span></code></a> is set.</p>
+</div>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafDoInit">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LeafDoInit</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafDoInit" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Call the functions in the <code class="docutils literal notranslate"><span class="pre">.init_array</span></code> section. You should only do this if
+you created the Leaf context with <code class="xref c c-enum docutils literal notranslate"><span class="pre">LEAF_DONT_INIT</span></code>.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafGetEntryPoint">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafGetEntryPoint</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafGetEntryPoint" title="Link to this definition">¶</a><br /></dt>
+<dd><p>For executables, get the entry point from the ELF header.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafSymbolAddr">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafSymbolAddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">symbol_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafSymbolAddr" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Return the address of the symbol identified by <span class="c-expr sig sig-inline c"><a class="reference internal" href="#c.LeafSymbolAddr" title="symbol_name"><span class="n">symbol_name</span></a></span>.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafSymbolInfo">
+<span class="n"><span class="pre">LeafSym</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafSymbolInfo</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">symbol_name</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafSymbolInfo" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Return a pointer to an entry in the symbol table which describe the symbol
+with the given name.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafGetRealAddr">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafGetRealAddr</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">virt_addr</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafGetRealAddr" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Translate a virtual address in the binary into a load address.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafGetSegment">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">LeafGetSegment</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span>, <span class="n"><span class="pre">int64_t</span></span><span class="w"> </span><span class="n"><span class="pre">index</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">segment_size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafGetSegment" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Get a pointer to the start of the segment at the given index. If
+<span class="c-expr sig sig-inline c"><a class="reference internal" href="#c.LeafGetSegment" title="segment_size"><span class="n">segment_size</span></a></span> is not NULL, then the size of the segment in bytes is
+written to the <span class="c-expr sig sig-inline c"><span class="n">size_t</span></span> it points to.</p>
+<p>The index may also be one of <code class="xref c c-macro docutils literal notranslate"><span class="pre">LEAF_EXTRA_PRE</span></code> or <code class="xref c c-macro docutils literal notranslate"><span class="pre">LEAF_EXTRA_POST</span></code>.</p>
+</dd></dl>
+
+<dl class="c function">
+<dt class="sig sig-object c" id="c.LeafFree">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">LeafFree</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.LeafFree" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Free a Leaf context and unload the ELF.</p>
+</dd></dl>
+
+</section>
 </section>
 
         </article>
@@ -288,8 +417,51 @@
         
       </footer>
     </div>
-    <aside class="toc-drawer no-toc">
+    <aside class="toc-drawer">
       
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Leaf ELF Loader</a><ul>
+<li><a class="reference internal" href="#setting-up-leaf">Setting Up Leaf</a><ul>
+<li><a class="reference internal" href="#for-gnu-linux-and-android">For GNU/Linux and Android</a></li>
+<li><a class="reference internal" href="#for-windows">For Windows</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#supported-platforms">Supported Platforms</a></li>
+<li><a class="reference internal" href="#configuration">Configuration</a><ul>
+<li><a class="reference internal" href="#c.LEAF_NO_LOGGING"><code class="docutils literal notranslate"><span class="pre">LEAF_NO_LOGGING</span></code></a></li>
+<li><a class="reference internal" href="#c.LEAF_INCLUDE_ELF_HEADER"><code class="docutils literal notranslate"><span class="pre">LEAF_INCLUDE_ELF_HEADER</span></code></a></li>
+<li><a class="reference internal" href="#c.LEAF_NO_STDIO"><code class="docutils literal notranslate"><span class="pre">LEAF_NO_STDIO</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#c.LeafInit"><code class="docutils literal notranslate"><span class="pre">LeafInit()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafLoadFromBuffer"><code class="docutils literal notranslate"><span class="pre">LeafLoadFromBuffer()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafLoadFromFile"><code class="docutils literal notranslate"><span class="pre">LeafLoadFromFile()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafDoInit"><code class="docutils literal notranslate"><span class="pre">LeafDoInit()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafGetEntryPoint"><code class="docutils literal notranslate"><span class="pre">LeafGetEntryPoint()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafSymbolAddr"><code class="docutils literal notranslate"><span class="pre">LeafSymbolAddr()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafSymbolInfo"><code class="docutils literal notranslate"><span class="pre">LeafSymbolInfo()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafGetRealAddr"><code class="docutils literal notranslate"><span class="pre">LeafGetRealAddr()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafGetSegment"><code class="docutils literal notranslate"><span class="pre">LeafGetSegment()</span></code></a></li>
+<li><a class="reference internal" href="#c.LeafFree"><code class="docutils literal notranslate"><span class="pre">LeafFree()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
       
       
     </aside>

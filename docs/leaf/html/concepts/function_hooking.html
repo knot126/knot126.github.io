@@ -357,6 +357,9 @@ Smash Hit it has worked fine. This also means that x86 support would be
 complicated due to the instruction set not being as easy to decode or test for
 relevant instructions.</p>
 </section>
+<section id="calling-the-original-by-cheating">
+<h3>Calling the Original By Cheating<a class="headerlink" href="#calling-the-original-by-cheating" title="Link to this heading">¶</a></h3>
+</section>
 <section id="hooking-small-functions-with-double-trampolines">
 <h3>Hooking Small Functions with Double Trampolines<a class="headerlink" href="#hooking-small-functions-with-double-trampolines" title="Link to this heading">¶</a></h3>
 <p>While small functions (usually a few instructions or less) are generally hard to
@@ -372,6 +375,9 @@ forming a double trampoline which will call the function in the end.</p>
 small functions possible in this manner. It does require the application to
 write its own allocator to manage Leaf’s block of memory.</p>
 </section>
+</section>
+<section id="function-pointer-and-v-table-hooks">
+<h2>Function Pointer and V-Table Hooks<a class="headerlink" href="#function-pointer-and-v-table-hooks" title="Link to this heading">¶</a></h2>
 </section>
 <section id="hooking-with-software-breakpoints">
 <h2>Hooking with Software Breakpoints<a class="headerlink" href="#hooking-with-software-breakpoints" title="Link to this heading">¶</a></h2>
@@ -461,9 +467,11 @@ preforming the relevant relocations again.</p>
 <li><a class="reference internal" href="#replacment-by-jumping">Replacment by Jumping</a><ul>
 <li><a class="reference internal" href="#calling-the-original-by-swapping-instructions">Calling the Original by Swapping Instructions</a></li>
 <li><a class="reference internal" href="#calling-the-original-with-a-reassembled-function">Calling the Original with a Reassembled Function</a></li>
+<li><a class="reference internal" href="#calling-the-original-by-cheating">Calling the Original By Cheating</a></li>
 <li><a class="reference internal" href="#hooking-small-functions-with-double-trampolines">Hooking Small Functions with Double Trampolines</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#function-pointer-and-v-table-hooks">Function Pointer and V-Table Hooks</a></li>
 <li><a class="reference internal" href="#hooking-with-software-breakpoints">Hooking with Software Breakpoints</a></li>
 <li><a class="reference internal" href="#hooking-external-functions">Hooking External Functions</a></li>
 <li><a class="reference internal" href="#further-reading">Further Reading</a></li>

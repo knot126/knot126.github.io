@@ -9,7 +9,7 @@
         <title>Files - KatieLib 23 documentation</title>
       <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
-    <link rel="stylesheet" type="text/css" href="../_static/lua.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/lua.css?v=492dc087" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     
     
@@ -277,6 +277,11 @@ with physical paths unless otherwise noted.</p>
 they are typically relative to the APK’s asset directory (though can
 also access internal data via <code class="docutils literal notranslate"><span class="pre">user://</span></code> paths, or load resources over
 HTTP using <code class="docutils literal notranslate"><span class="pre">http://</span></code> paths).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>On PC, these functions are limited to working with files in the
+internal data directory.</p>
+</div>
 <dl class="lua function">
 <dt class="sig sig-object lua" id="lua-knWriteFile">
 <span class="sig-name descname"><span class="pre">knWriteFile</span></span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">string</span></code><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="n"><span class="pre">content</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">string</span></code><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><code class="xref lua lua-_auto docutils literal notranslate"><span class="pre">true</span></code><a class="headerlink" href="#lua-knWriteFile" title="Link to this definition">¶</a></dt>
