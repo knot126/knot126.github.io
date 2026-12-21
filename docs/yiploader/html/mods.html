@@ -241,15 +241,18 @@
 <p class="admonition-title">Note</p>
 <p>The developer exprience is currently quite rough and will improve in
 the future.</p>
+<p>Additionally, if you want to develop for PC, please note that you will have
+to take extra steps that are not yet shown here.</p>
 </div>
 <p>As far as prerequsites go, please install any version of the Android NDK, and
 optionally add the NDK to your path.</p>
 <p>To automatically generate the basic structure of a mod project, open a terminal
 in an empty directory where you wish to store your project, then use the
 YipLoader SDK to generate a project:</p>
-<blockquote>
-<div><p>python &lt;path to SDK directory&gt; create</p>
-</div></blockquote>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span><span class="c1"># yipsdktool must be in your PATH; if it isn't, put the YipLoader/bin folder in your PATH</span>
+$<span class="w"> </span>python<span class="w"> </span>yipsdktool<span class="w"> </span>create
+</pre></div>
+</div>
 <p>You will be asked for some basic information about your mod, then your mod files
 will be generated.</p>
 </section>
@@ -603,6 +606,9 @@ using <code class="xref c c-macro docutils literal notranslate"><span class="pre
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">YipAllocate</span></span></span><span class="sig-paren">(</span><a class="reference internal" href="#c.YipMemoryRegion" title="YipMemoryRegion"><span class="n"><span class="pre">YipMemoryRegion</span></span></a><span class="w"> </span><span class="n"><span class="pre">region</span></span>, <span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">size</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.YipAllocate" title="Link to this definition">¶</a><br /></dt>
 <dd><p>Allocate memory of <em>at least</em> the given size in one of the special regions,
 returning a pointer to the start of the newly allocated block.</p>
+<p>You should be careful not to allocate too much in these spaces since the
+special block is usually only a few tens of kilobytes in size and is shared
+across all mods.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -619,7 +625,8 @@ returning a pointer to the start of the newly allocated block.</p>
 </dl>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Currently, there is no way to deallocate this memory, since we use a linear allocator.</p>
+<p>Currently, there is no way to deallocate this memory, since we use
+a linear allocator.</p>
 </div>
 </dd></dl>
 
