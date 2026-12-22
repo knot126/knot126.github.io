@@ -1,0 +1,67 @@
+========
+Segments
+========
+
+Segments are the fundemental unit of Smash Hit levels. They are small pieces of
+levels that are placed in a semi-random order each time a room is loaded, and
+they can contain boxes, crystals, decals, power-ups, and water.
+
+Properties
+==========
+
+There are a few segment properties that you can adjust under ``<`` → ``Scene`` → ``Smash Hit``. 
+
+.. tip:: The arrow is in the top right of the 3D viewport. 
+
+Location
+--------
+
+.. image:: images/Segment_Location.png
+
+In the location panel, you can change the level, room and name of the segment
+when using ``Auto Export to APK`` option.
+
+- **Level**: This is the name of the checkpoint your segment should appear in.
+- **Room**: This is the name of the room where you will keep your segment.
+- **Segment**: This is the name of the segment itself.
+
+Segment Data
+------------
+
+.. image:: images/Segment_BasicProperties.png
+
+The segment data section describes the basic properties of this segment, such as its length.
+
+- **Auto length**: Automatically determines the segment size based on the farthest box from the origin.
+- **Size**: This will change the width, height and length of the segment. To change the length, adjust the Z size. (Note: This option is hidden when using auto length.)
+- **Box bake mode**: This controls how box graphics data will be generated. (For technical reasons, Smash Hit does some pre-computation of geometry and lighting, which can be done in multiple different ways.)
+   - **Mesh**: This will use Shatter Mesh Bake to create a .mesh file alongside the segment XML.
+   - **Obstacle**: This will place a custom stone obstacle in the centre of each box, passing in parameters with the size and colour of the box, in order to let an obstacle simulate stone. [#obstacle-mesh-bake]_
+   - **None**: Does not try to make boxes visible. This is useful when you just want to export the segment.
+- **Template**: Template for this segment's own properties.
+- **Default template**: Acts as the base name of a fallback template that is used if you don’t specify a template for an entity. Depending on the type of entity, different strings will be appended to the name:
+   - Obstacles where “type” does not start with “score” will have ``_glass`` appended to their name.
+   - Obstacles where “type” starts with “score” will have ``_st`` appended to their name.
+   - The segment template will have ``_s`` appended to its name.
+- **Soft shadow**: The transparency of shadows in this segment. A value less than 0.0 means to use the default.
+
+Lighting
+--------
+
+Controls the amount of light that the faces of all boxes in the segment receive. 
+
+Meshes
+------
+
+.. image:: images/Segment_Meshes.png
+
+- **Ambient occlusion override**: Override the quality of ambient occlusion; by default, this doesn't override and the default specified in Shatter's preferences is used.
+- **Culling mode**: Controls the amount of culling that occurs for faces that may not be visible:
+   - **Disabled**: No culling will be preformed for this segment.
+   - **Normal**: This segment will be culled with the assumption that the player is facing forward.
+   - **Menu**: This segment will be culled assuming the player is facing it's side, as they are on the main menu.
+
+Notes
+=====
+
+.. [#obstacle-mesh-bake] This is currently meant to allow some exprimentation with using non-solid boxes, but was historically the only option for making boxes visible in segments. Please note that tile settings aren’t usable with obstacle mode.

@@ -1,0 +1,12 @@
+====================
+Save File Decryption
+====================
+
+.. warning:: It is a crime to cheat in video games in some regions. Check local laws before using this feature. 
+
+To encrypt or decrypt an encrypted save file, go to ``Shatter`` -> ``Extra Features``, then choose ``Encrypt User Data File`` or ``Decrypt User Data File`` and select a file with the appropriate options set.
+
+Options
+=======
+
+- **Key**: The key to use for encryption. Defaults to the one used in Smash Hit.

@@ -1,0 +1,8 @@
+==========
+Installing
+==========
+
+To install Shatter, go to `the releases page <https://codeberg.org/knot126/Shatter-OSS/releases>`__, then download the ZIP file attached
+to the latest release.
+
+Once you have downloaded the ZIP file, follow `the Blender documentation <https://docs.blender.org/manual/en/latest/editors/preferences/addons.html>`__ for installing an addon from a ZIP file. 

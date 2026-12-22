@@ -1,0 +1,26 @@
+=====================
+Shatter Documentation
+=====================
+
+This is the Shatter documentation.
+
+.. toctree::
+   :maxdepth: 2
+   :caption: Contents:
+   
+   welcome
+   installing
+   tool_setup
+   overview
+   segments
+   entities
+   apk_editor_studio
+   exporting
+   yiploader
+   quick_test
+   importing
+   preferences
+   patching
+   mtxconv
+   mass_rebake
+   decrypt

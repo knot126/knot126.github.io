@@ -1,0 +1,43 @@
+======================
+Testing with YipLoader
+======================
+
+YipLoader is a combined mod loader and compatiblity layer that allows running
+the Android x86 version of Smash Hit directly on your PC. It allows you to test
+your entire mod in context, without needing to mess with firewalls and without
+switching to a different device or running laggy emulators.
+
+Installing YipLoader
+====================
+
+You can install YipLoader just like any other tool. See the :doc:`tool_setup`
+page for more information.
+
+Launching the Game
+==================
+
+.. image:: images/YipLoader.png
+
+Once you have YipLoader installed, you can launch the game by going to the 3D
+viewport → ``Shatter`` → ``Launch with YipLoader`` or by striking :kbd:`Shift` +
+:kbd:`Alt` + :kbd:`M`.
+
+Adjusting Settings
+==================
+
+.. image:: images/YipLoader_Options.png
+
+By default, YipLoader launches in a 720p window. You can change this by finding
+the *YipLoader Options* panel in Shatter Preferences and changing the resolution
+from there. You can also configure YipLoader to launch the game in full screen.
+
+Troubleshooting
+===============
+
+YipLoader can't find the x86 binary
+-----------------------------------
+
+This likely means you based your mod on version 1.4.3, which doesn't have the
+required x86 binary. Thankfully, version 1.4.2 is nearly identical, so you can
+`download the 1.4.2 APK <https://archive.org/download/smash-hit-apk/Smash%20Hit%201.4.2.apk>`__ and copy the x86 folder from it into your APK's ``lib``
+folder and it should work.

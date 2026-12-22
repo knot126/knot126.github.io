@@ -1,0 +1,21 @@
+=======
+Welcome
+=======
+
+Welcome to the Shatter Manual!
+
+This manual explains most - if not all - options that are available in Shatter.
+You don't have to read the entire manual, or even the majority of it. We've
+tried to write it so you can skip to the page that you feel is most helpful to
+you at any given time.
+
+We hope you have a good time using Shatter. :) 
+
+Where to Start
+==============
+
+First, we recommend that you watch the first few videos in the `Blender Fundementals series <https://www.youtube.com/playlist?list=PLa1F2ddGya_-UvuAqHAksYnB0qL9yWDO6>`__, which will teach you the basics of using Blender.
+
+After that, please read the Overview, then read any pages in the manual as
+needed.
+

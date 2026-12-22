@@ -1,0 +1,55 @@
+===============
+Binary Patching
+===============
+
+.. warning:: Please check that software patching is legal in your region before
+             using this feature. 
+
+The ``libsmashhit.so`` patcher allows you to make small and helpful tweaks to the game. 
+
+Menu
+====
+
+By going to the 3D viewport → ``Shatter`` → ``Tools`` → ``Smash Hit Patcher`` and browsing to the ``libsmashhit.so`` you want to patch, you can view available patches for the version of ``libsmashhit.so`` that is detected. 
+
+Patches
+=======
+
+The following patches are available. Please note that not all patches are available for all versions of the game, and some are not even relevant.
+
+Tweaks, Quality of Life, and Bug Fixes
+--------------------------------------
+
+- **Anti-Tamper**: Patches out the anti-tamper detection and protection, making sure that the game does not crash when libsmashhit.so is modified. Only required for versions 1.3.0 to 1.4.3 (inclusive) since other versions don't have protections.
+- **Crack Premium**: Forces the game to be in premium mode, even if premium is not activated.
+- **Extra Lua Libraries**: Enables loading the Lua io, os and package modules, which are normally disabled due to the script sandboxing in Smash Hit.
+- **Disable Save Encryption**: Disables encrypting progression.xml in the smash hit data folder.
+- **Remove Tracking**: Removes some basic and insecure tracking and ad features that are built in to the game. This does not apply to the newer versions of the game made by Coffee Stain; for that, see the "pacify" patches.
+- **Allow Vertical Screens**: Removes checks that exit the game if not in landscape mode.
+- **Fix Crash in ``QiAudioChannel::fillBuffer()``**: Fixes a possible crash while processing audio in pre-coffee stain versions.
+- **Expand Spritesheet**: Adds additional rows to the end of the sprite sheet.
+- **Disable Wide Screen Detection**: Disables the letter-boxing of screens with an aspect ratio of greater than 2:1.
+
+Coffee Stain Pacification
+-------------------------
+
+- **Hide Privacy Modal**: Hides the modal that appears asking the user for consent to be tracked in certain regions.
+- **Pacify Telemetry**: Neuters the tracking which is present in versions published by Coffee Stain. Please note that some tracking still occurs in the Java layer, and that can't be disabled with a simple binary patch.
+- **Pacify Ads**: Neuters the ads system so that ads are never shown.
+- **Pacify Remote Config**: Neuters the remote config system which could be used to change game functionality without notice.
+- **Denshittify/Pacify User Hostile Features**: Removes consumer unfriendly features like tracking and ads present in newer versions of the game. This is for 1.5.9 only and essentially combines the function of all of the above.
+    
+Note: To disable the cross promotion at the top left of the main menu, use Pacify Remote Config. This isn't included in Pacify Ads because it is technically not considered an ad, and it's usually better to disable the remote config anyway. 
+
+Gameplay Changes
+----------------
+
+- **Change starting ball count**: Allows you to change the amount of balls that the player starts with.
+- **Set Field of View**: Set the feild of view.
+- **Set Room Time**: Set the amount of time in each room.
+- **Unlimit Training Balls**: Remove the 500 ball limit in Training mode.
+- **Respect mgLength in multiplayer**: Enables the use of mgLength() in split screen modes.
+- **No-Clip**: Disables obstacle and laser collison checking.
+- **Disable Power-up SFX**: Disable the “tunnel” effect the audio has when a powerup is active.
+- **Disable Quick Saves**: Disables quick saves (e.g. restarting from a room after an app crash or game close)
+- **Set checkpoint count**: Sets the number of checkpoints in-game. Please note that this patch is very buggy and is incomplete.

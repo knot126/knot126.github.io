@@ -1,0 +1,20 @@
+=============================
+APK Editor Studio Integration
+=============================
+
+Shatter has many features that are enhanced by using APK Editor Studio alongside it. You can download APK Editor Studio at it’s website - don’t forget to install Java and the linked C++ libraries! 
+
+Benefits
+========
+
+- When you have a Smash Hit APK open in APK Editor Studio, Shatter can automatically find your templates.xml file so you don't have to look for it.
+- If you specify some information about your segment, like its checkpoint, room and name, then you can automatically export it to the proper location in your APK by pressing only one button without having to copy it to the right place.
+- In order to make the quick test server a one-button export, using templates and custom obstacles with the quick test server requires locating the templates file automatically.
+- When an APK is open in APK Editor Studio, Shatter will automatically list obstacles, levels and templates available in it when it's relevant.
+- You can start the mod you are testing with YipLoader to make testing quicker (your APK must have x86 libraries installed if you are on an x86 PC).
+- Shatter can automatically install KatieLib to your open APKs with one click.
+
+Alternatives
+============
+
+If you do not want to use APK Editor Studio, you can go to the addon settings and select an assets folder to use instead. This will work with most features that use APK Editor Studio normally. 

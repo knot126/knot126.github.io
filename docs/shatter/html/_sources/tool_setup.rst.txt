@@ -1,0 +1,54 @@
+==========
+Tool Setup
+==========
+
+Before you can get to work with Shatter, you will want to download and specify
+the paths to helpful tools.
+
+.. image:: images/Tools.png
+
+To get started, open the Shatter preferences by going to ``Edit`` ->
+``Preferences...`` -> ``Add-ons`` -> ``Shatter``, and then finding the Tools
+section.
+
+Mesh Baker
+==========
+
+The Mesh Baker is the only tool that is pretty much mandatory as it generates
+the ``.mesh`` files used to display boxes. Without it, your segments will
+display with invisible boxes.
+
+To set up the mesh baker, click the :kbd:`Download` button next to the meshbake
+path field, then download and save the latest release of the mesh baker to
+somewhere you will easily find it and not delete it.
+
+Now, click the folder icon next to the "Meshbake Path" option and select
+the file you downloaded for meshbake. You should see the path appear in the
+text box.
+
+.. image:: images/MeshBaking.png
+
+Finally, scroll down to the next section, *Mesh Baking*, and change the mesh
+baker from *None* to *Yorshex's Smash Hit Mesh Baker*.
+
+You are now ready to export segments!
+
+MtxConv
+=======
+
+If you want to be able to convert MTX images to PNGs and JPEGs, you can download
+and tell Shatter the path to mtxconv in much the same way as the Mesh Baker.
+
+YipLoader
+=========
+
+YipLoader is a very useful tool that allows you to run Smash Hit directly on
+your PC. To download YipLoader, click the :kbd:`Download` button and download
+the latest release of YipLoader.
+
+After that, you will need to extract the ZIP archive containing the files. Do
+that, then move the folder if you have a certian folder you like to keep tools
+in, and take note of where you leave the folder.
+
+Go back to Shatter preferences and select the folder where you extracted YipLoader
+to. The resulting path should be the folder where ``YipLoader32.exe`` is stored.

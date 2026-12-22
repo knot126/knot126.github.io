@@ -1,0 +1,109 @@
+================================
+Shatter Client and Level Servers
+================================
+
+.. warning:: Going into the future, we now recommend using YipLoader to test
+             your mod. See :doc:`yiploader` for more information.
+             
+             We don't plan to deprecate the Quick Test Server yet, but it has
+             become a source of fustration for users and technical debt for
+             developers and it is unlikely the client and server will gain new
+             features.
+
+You can quickly and easily test changes to segments, rooms and levels by using the Shatter Client, a mod of Smash Hit that allows loading segments from a server on your computer that comes with Shatter by default. 
+
+Download and Install Shatter Client
+===================================
+
+.. image:: images/QuickTest_Settings1.png
+
+To start, download the Shatter Client app. You can go to Shatter Preferences
+and scroll down to the quick test section to find a button lablled ``Download Shatter Client``.
+This will take you to the latest download page for Shatter Client which you
+can then install on your phone or in an emulator.
+
+Additionally, you may want to make sure the "Level Server" is enabled and
+set to "NxQuick 2.0", as it's disabled by default since release 55.
+
+Testing a Single Segment
+========================
+
+To use Shatter Test Client, export your work in progress segment to the Quick Test Server by clicking ``Shatter`` → ``Export Segment to Quick Test`` or using the keyboard shortcut :kbd:`Shift` + :kbd:`Alt` + :kbd:`E`. After that is done, start the Shatter Test Client app on your phone.
+
+If this is your first time running the app — or your computer's IP address has changed - then you will need to set your IP address. To do this, click the ``Select IP`` button at the bottom centre of the main menu. After that, find the Scene tab in Shatter, look for the Quick Test panel, and type the IP address from there.
+
+After entering your IP address and clicking the tick mark, you can click the Start button in Smash Hit and your segment will be downloaded from your computer and played in the app.
+
+To test any new changes you have made to your segment, export your segment to the server again and restart the level in Smash Hit. Your changes will show up immediately! 
+
+Tips
+----
+
+- Your IP address is always saved, so you don't need to reenter your IP address until your computer's IP address changes.
+- If the client says "not connected", make sure your firewall is off and that you have the correct IP address under the Select IP option.
+- Entering your computer's hostname will also work, and prevents having to update your IP address if it changes.
+- Make sure to include the port number if required: enabling TLS requires using port 8433, for example.
+
+Testing an Entire Level
+=======================
+
+In addition to testing a single segment, you can also test any level found in the APK loaded in APK Editor Studio or from your manually set assets directory.
+
+To do so, click the Set Level button in the bottom right corner (it's next to the options gear), type the name of the level you would like to test on the keyboard, and then click the tick button to accept. If you have typed the internal name of a valid level, it should load when you press Start.
+
+.. note:: If you've not set your IP, you'll need to do that as described in the "testing a single segment" section. 
+
+Client Extras
+=============
+
+Cheats
+------
+
+The test client provides helpful cheats on the pause menu:
+   
+- **HUD**: Toogles rendering the HUD on and off; nice for screenshots.
+- **GFX**: Toggle between the different graphics effects levels while playing. This is not completely accurate, since decals may or may not load depending on the level, but should give you a good idea of what players are seeing.
+- **NC**: Toggles no clip mode, meaning that you will not crash into obstacles.
+- **+ Balls**: Adds 25 balls to your ball count.
+- **+ Streak**: Adds 10 to your streak; that is, it toggles between the multiball states.
+
+Frame Rate Adjustment
+---------------------
+
+In the options menu, there is an option to adjust the frame rate the game will run at to one of three possible options:
+
+- **Default**: This is Smash Hit’s default frame rate setting. On 60 Hz devices, this will run at the standard 60 Hz, but on high refresh rate devices this will run at 66 Hz due to a timing bug in Smash Hit.
+- **Fixed**: Runs the game at exactly 60 Hz, regardless of the device’s native refresh rate. This is essentially the same as the default, except it fixes the 66 Hz bug.
+- **Native**: Allows the game to run at your device’s native refresh rate. This allows, for example, running the game at 120 FPS on 120 Hz refresh rate devices.
+
+When using these options, please remember that any scripts that rely on the refresh/tick rate being exactly 60 Hz might appear to run faster.
+
+It should also be noted that on 60 Hz devices, all frame rate options are actually equivalent. This also doesn’t work on non-ARM64 devices for now. 
+
+Important Info and Limitations
+==============================
+
+- Templates will only work if they can be automatically found from an APK loaded in APK Editor Studio or the file templates.xml is present in your Blender Tools folder.
+- If you have either an APK open in APK Editor Studio or you have set a default assets path, then:
+   - Templates will be loaded and resolved, so you can just edit the templates.xml.mp3 in your assets folder and reexport if needed.
+   - Obstacles will be loaded from the assets folder as well, so editing them in the assets folder will show the edits in the client. Though, obstacles with built-in names like bar or beatmill will not be loaded on some servers.
+- You can choose from a few different servers programmed by different people. We currently recommend using NxQuick unless you have a reason not to.
+
+Troubleshooting
+===============
+
+Allow your phone and computer to connect
+----------------------------------------
+
+.. note:: Normally, a firewall blocks network connections that might allow people to gain access to things on your computer. We need to disable the firewall for port 8000 so the network connections that the Quick Test app makes are not blocked. 
+
+On your computer, you should have a firewall rule set up to allow traffic to and from TCP port 8000 (or 8433 if Use TLS is on). Assuming this is set up properly, the server will automatically start when Blender is opened and close when it is closed.
+
+If you are on Windows, a dialogue should pop up asking if you want to allow network access the first time you start the Quick Test server. If you allow this, nothing more should be needed.
+
+If you missed it or the dialogue did not show, you can find a guide about opening ports on Windows here: https://www.howtogeek.com/394735/how-do-i-open-a-port-on-windows-firewall/
+
+Make sure an assets folder is available
+---------------------------------------
+
+If obstacles are not loaded or templates on obstacles are not being resolved, make sure that you either have your mod's APK open in APK Editor Studio or you have set a default assets path. 

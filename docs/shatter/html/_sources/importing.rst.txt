@@ -1,0 +1,13 @@
+=========
+Importing
+=========
+
+You can import a segment file for studying or modification.
+
+How to import a file
+====================
+
+Go to ``File`` → ``Import`` and then either:
+
+- → ``Segment (.xml.mp3)`` (or strike :kbd:`Shift` + :kbd:`Alt` + :kbd:`I`)
+- → ``Compressed Segment (.xml.gz.mp3)`` (or strike :kbd:`Shift` + :kbd:`Alt` + :kbd:`O`).

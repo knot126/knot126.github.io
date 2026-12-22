@@ -1,0 +1,26 @@
+==============
+MTX Conversion
+==============
+
+Shatter integrates with `mtxconv <https://github.com/SamusAranX/mtxconv>`__ to allow extracting and baking MTX texture files from a GUI. 
+
+Extracting
+==========
+
+To extract all textures in an MTX file to PNGs, JPEGs or PVRs, go to ``Shatter`` → ``Tools`` → ``Extract MTX textures``. Select the texture you want to extract, then click ``Extract MTX textures``.
+
+There should be two files in the same folder where the MTX was located which contain the extracted textures. 
+
+Baking
+======
+
+To bake a PNG or JPEG file into an MTX texture, go to ``Shatter`` → ``Tools`` → ``Bake MTX texture``. Select the PNG or JPEG you wish to bake, adjust any settings, and click ``Bake MTX texture``.
+
+Settings
+--------
+
+- **MTX Version**: The version of the MTX format to use. An appropriate one will automatically be chosen if left on ‘Auto’. Note:
+   - MTX v0 does not support transparency.
+   - MTX v1 supports transparency.
+   - MTX v2 is a thin wrapper around the PVRTC2 format.
+- **JPEG Quality**: Controls the quality of the JPEG part of the MTX, for v0 and v1 format files.

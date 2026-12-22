@@ -1,0 +1,262 @@
+========
+Entities
+========
+
+Entities are the basic components that segments contain. These include boxes (walls,
+floor, ceilings), obstacles (the obstacles, crystals, sometimes decor), decals
+(images without collision meant to add style), power-ups, and water.
+
+Boxes
+=====
+
+Boxes (also sometimes known as Stone) are one type of entity in Smash Hit. Boxes
+can be used to create walls, floors, ceilings and other structures.
+
+You can add a box by going to the 3D viewport's menu → ``Shatter`` → ``Create Box``. You
+can also use the keyboard shortcut :kbd:`Shift` + :kbd:`Alt` + :kbd:`D`.
+
+Note that anything that is added to the scene normally (e.g. lights and cameras) is set to export as a box by default.
+
+Properties
+----------
+
+Template
+........
+
+.. image:: images/Entity_Template.png
+
+This is the template that the box will use. 
+
+Visible
+.......
+
+Visible controls if the box will be exported to the mesh when a template is not specified.
+
+If a template is specified, this option is overridden and it’s always visible. 
+
+Color
+.....
+
+.. image:: images/Entity_BoxColor.png
+
+The colour controls the box color. If you select ``Uniform``, then you will be changed to per-axis mode, where you can adjust the color of each pair of parallel faces individually. Clicking the ``Per-Axis`` button again will return to uniform mode.
+
+If you use a colour other than pure white (the default) whilst a template is specified, the color will override the template. Conversely, if the box colour is pure white and a template is specified, the template will be used instead. 
+
+Tile
+....
+
+.. image:: images/Entity_Tile.png
+
+The tile is the image that will be displayed on the box. There are 64 available tiles to use by default. They vary from the more abstract tiles used in the game to wood used in the floor of the moregames menu - and there is also the back of a basketball hoop, if you want that.
+
+If you click ``Uniform``, then you will be changed to per-axis mode, where you can adjust the tiles of the sides of the box individually. Clicking the ``Per-Axis`` button again will return to uniform mode.
+
+If you change this to something other than zero whilst a template is specified, it will override the template. Conversely, if a template is set whilst the tile is zero, the template value will be used instead. 
+
+Tile Transforms
+...............
+
+.. image:: images/Entity_TileTransforms.png
+
+Tile Size
+`````````
+
+The tile size is the scale of the tiles on each side, where the order of the sides is Right-Left Top-Bottom Front-Back. 
+
+Tile Orientation
+````````````````
+
+Tile orientation will adjust the rotation of tiles on each side, where the order of the sides is Right-Left Top-Bottom Front-Back.
+
+This rotation is not free and is restricted to 90 degree increments, represented by numbers 0 to 3. Note that the rotation is equal to ``(orientation number * 90)`` degrees. 
+
+Reflective
+..........
+
+The reflective option affects weather or not the box will show reflections of some objects, which makes the box look shiny. An example of the reflections is best seen in Checkpoint 1, where there are many reflections. 
+
+Design Tips
+-----------
+
+- Try to use templates if possible. This will make your work a lot easier since you won’t have to change every box if you want to change the colour of many boxes that share the same colour.
+- Try to spread boxes in a way that gives the impression that the floor is not perfectly flat. This will make your levels look more natural.
+- You can use the Shatter Autogen add-on to automatically generate common detailed structures and significantly speed up building levels. You can always customise generated structures later.
+
+Obstacles
+=========
+
+Obstacles are not just things that block the player or things that break; they are also used to create crystals and even for making moving, solid boxes. Smash Hit doesn’t know how a pyramidal crystal is different from a glass bar, other than that one gives balls upon being broken. 
+
+You can add an obstacle by going to the 3D viewport’s menu → ``Shatter`` → ``Create obstacle``. You can also use the keyboard shortcut :kbd:`Shift` + :kbd:`Alt` + :kbd:`F`.
+
+Properties
+----------
+
+Template
+........
+
+Sets the template that the obstacle will use. 
+
+Type
+....
+
+The type sets the name of the obstacle. You can type the name manually, or click the arrow beside the menu to view suggested obstacle names from any open asset folders from APKs. 
+
+.. tip:: You may see a button that says “Click to use new chooser” when opening
+         older segments. This is an artifact of how the obstacle chooser used to
+         work, and clicking it will enable the new obstacle chooser. 
+
+Visibility
+..........
+
+- **Modes**: Allows choosing the game modes that this obstacle will appear in.
+- **Difficulty**: Allow setting the difficulty range that this obstacle will appear under.
+
+Parameters
+..........
+
+The parameters control what options are passed to the obstacle. Parameters can be used to customise how the obstacle looks or function, such as controlling the speed of a glass fan or the number of rays in a laser.
+
+The first box allows you to input the key (name) of the parameter, or select from suggested parameter names parsed from obstacles found in your current assets folder, if available. The second box allows you to input the value (what the parameter will be set to).
+
+If a parameter’s value is set in the template and you have not overridden it, it will appear in feint grey text. You can override the value from the template by typing in the key and value box normally, though a ghost icon will appear to indicate that the value in the template has been overridden. 
+
+.. note:: Usually, it’s best to start using the third parameter from the top,
+          since the first and sometimes second are used to pass in template
+          options and would be overridden. 
+
+Design Tips
+-----------
+
+- When an obstacle has an obvious bottom, its location should be flush with the surface which it is sitting on.
+
+Decals
+======
+
+Decals are Smash Hit’s version of a billboard, which a sprite that is always
+facing the player. It’s just an image in the scene meant to add a visual effect,
+such as being creating the illusion of low-hanging fog or being the neon sign
+on the bowling alley. Note, however, that they do not appear at the lowest
+quality setting!
+
+Creation
+--------
+
+You can add a decal by going to the 3D viewport’s menu → ``Shatter`` → ``Create Decal``.
+You can also use the keyboard shortcut :kbd:`Shift` + :kbd:`Alt` + :kbd:`X`. 
+
+Properties
+----------
+
+Decal
+.....
+
+The image index of the decal. ``-4`` to ``-1`` are door sprites and ``0`` to
+``63`` are the standard sprites. 
+
+Add decal colourisation
+.......................
+
+When checked, this will colourise the decal according to the selected colour. For example, if you pick pure red, then the decal will appear to be made of only red. 
+
+Blend mode
+..........
+
+This will control the blend mode, which controls how the image is painted onto the screen. If this is ``1.0``, then the colour will use standard alpha blending. If it is ``0.0``, then additive blending will be used. 
+
+Size
+....
+
+How the decal will be sized. By default, decals are 2.0x2.0 units or size 1.0. 
+
+Difficulty
+..........
+
+The difficulty property allows setting the difficulty range for which the decal
+will be visible when using ``mgSetDifficulty``. 
+
+Power-ups
+=========
+
+Power-ups are objects that help the player throughout the game by giving them a temporary boost. 
+
+Creation
+--------
+
+You can add a powerup by going to the 3D viewport’s menu → ``Shatter`` → ``Create Powerup``. You can also use the keyboard shortcut :kbd:`Shift` + :kbd:`Alt` + :kbd:`C`. 
+
+Properties
+----------
+
+Power-Up Type
+.............
+
+This will select which power-up this one will appear as. Some of the options require explaination: 
+
+Normal Power-ups
+````````````````
+
+These are power-ups that appear normally in Smash Hit.
+
+- **Ball Frenzy**: Also called "Infinite Balls"
+- **Slow Motion**: Also called "Time Slow"
+- **Nitro Balls**: Also called "Explosive Balls"
+
+Beta Power-ups
+``````````````
+
+These power-ups were added to Blender Tools in order to support older versions of Smash Hit and not many still work; however, there are a few that still work - notably the barrel power-up, despite a messy sprite.
+
+- **Barrel**: It still works and creates a large explosion which breaks the surrounding glass. This will show as a ball sprite with a white-to-transparent gradient, but you can fix this.
+- **Multi-ball**: Does not work anymore. Old power up that would enable five-ball multiball
+- **Freebie**: Does not work anymore. Old power up found in binary strings but no known usage
+- **Anti-gravity**: Does not work anymore. Old power up that probably would have reversed gravity
+- **Shield**: Still works, prevents player from being hit while active.
+- **Homing**: Does not work anymore. Old power up that probably would have homed to obstacles
+- **Life**: Does not work anymore. Old power up that gave the player a life
+- **Balls**: Does not work anymore. Old power up that gave the player ten balls
+
+Difficulty
+..........
+
+The difficulty property allows setting the difficulty range for which the powerup will be visible when using ``mgSetDifficulty``. 
+
+Water
+=====
+
+Water is a mainly visual effect that adds drag to objects touching it, meaning they will fall slower. It is only ever used once in the final release of Smash Hit: the more games level advertising sprinkle; however, it can be used anywhere, and some beta levels used it extensively.
+
+Creation
+--------
+
+You can add a plane of water by going to the 3D viewport’s menu → ``Shatter`` → ``Create Water``. You can also use the keyboard shortcut :kbd:`Shift` + :kbd:`Alt` + :kbd:`V`.
+
+If you don’t use the menu, then please note that water should be created using a plane that is parallel to the XY-axis in blender. Scaling this plane will allow you to resize the water plane and moving it will move the water, too. 
+
+Properties
+----------
+
+- **Resolution**: Controls the quality of the ripple effect on the water. A larger resolution means that the ripple effect will be more clear but will also be smaller.
+
+Design Tips
+-----------
+
+- Don’t let the player see the edges of the water. Make sure that the water is either contained in something or that the pool is large enough so that the player cannot see where the water stops.
+
+Models
+======
+
+Models are a new entity type that is being developed as of version 1.5.14. Shatter contains preliminary support for them since segments were found containing them. Due to conditions surrounding the game, however, it is unlikely a version actually supporting them will be released.
+
+Unfortunately loading of models is disabled in 1.5.14, so they cannot be seen in-game. They are found in the segment ``basic/basic/chasms_test.xml``. 
+
+Definition
+----------
+
+This selects which model definition to use. Model definitions are specified in ``assets/mesh_models.xml``. 
+
+Static
+------
+
+It's not really known what this controls at the moment. 

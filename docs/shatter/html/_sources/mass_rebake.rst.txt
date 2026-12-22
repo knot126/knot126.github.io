@@ -1,0 +1,26 @@
+==================
+Mass Mesh Rebaking
+==================
+
+If you update templates that are used with boxes, all segments using those templates must have their meshes rebaked. To make the process much easier and almost fully automated, Shatter ships with a feature that allows rebaking any meshes found in a folder. 
+
+Usage
+=====
+
+To mass rebake meshes, go to 3D viewport → ``Shatter`` → ``Tools`` → ``Utilities`` → ``Rebake Many Meshes``.
+
+Once the folder select dialog opens, you will automatically be taken to your segments folder. You can change the folder to rebake only segments in that folder, or just leave it as is to rebake all segments.
+
+From the folder selecting dialog, you can change the mesh baker (if you need a specific one), set the ambient occlusion quality, and edit menu mode settings. Once you have the settings configured, you can click Rebake many meshes to start rebaking meshes.
+
+Note that Blender may freeze or show as not responding if rebaking a lot of meshes, but the meshes will still rebaked and Blender will unfreeze when it’s done. 
+
+Options
+=======
+
+- **Mesh baker**: Selects the mesh baker to use.
+- **Ambient occlusion**: Selects the quality of ambient occlusion to use during baking.
+- **Menu mode**: Menu mode affects how meshes are culled so that they are either culled for viewing from the front (non-menu segments) or from the side (menu segments).
+   - Automatic will check the name of the folder holding the mesh. If its name is menu, the meshes will be baked in menu mode, otherwise they will be baked in normal mode.
+   - Disabled means no segments will be baked in menu mode.
+   - Enabled means that all segments will be baked in menu mode.

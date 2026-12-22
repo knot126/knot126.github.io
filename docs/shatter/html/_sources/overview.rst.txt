@@ -1,0 +1,24 @@
+========
+Overview
+========
+
+This page reviews some of the core features of Shatter. 
+
+Parts of the UI
+===============
+
+There are a few major parts of the UI that are helpful to know about when reading the manual:
+
+- **Shatter menu**: The "Shatter" menu allows you to create entities, use fast export options and access extra features. It is in the menus of the 3D viewport, near the "Add" and "Object" menus.
+- **Entity panel**: The entity panel allows you to change the properties of a currently selected box, obstacle, decal, powerup or water (entities). You can access it by going to the top right of the 3D viewport (e.g. where your 3D stuff is displayed) and clicking the arrow (<) there. If you have an entity selected, there should be a "Smash Hit" section in the "Item" tab where you can find the properties of the entity.
+- **Segment panel**: The segment panel allows you to control various properties that apply to the entire segment. It’s in the Scene tab of the panel popup.
+- **Addon preferences**: Addon preferences allow you to change settings for the entire addon. You can access it by going to ``Edit`` -> ``Preferences...`` -> ``Add-ons`` -> ``Shatter`` and then expanding the Shatter section.
+
+Assets Directory
+================
+
+Shatter can be told of or automatically find the assets folder for your mod. This allows a lot of cool features, such as automatically finding your templates.xml, allowing you to export your segment to the correct location in the APK or asset folder automatically, or testing your mod on your PC with YipLoader.
+
+If you use `APK Editor Studio <https://qwertycube.com/apk-editor-studio/download/>`__, Shatter can automatically find a currently open Smash Hit APK and use its asset folder for any operations requiring it.
+
+If you don’t use it, you can still manually select the path to your mod’s asset folder in Shatter’s preferences. 

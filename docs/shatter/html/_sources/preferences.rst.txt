@@ -1,0 +1,67 @@
+===========
+Preferences
+===========
+
+Shatter has various options that may be changed to better suit your needs. You can edit these options by going to ``Edit`` → ``Preferences`` → ``Addons`` → ``Shatter``. 
+
+Export and Import
+=================
+
+.. image:: images/Preferences_ImportExport.png
+
+- **Default assets path**: This specifies the path to the assets folder used in many of Shatter’s convince features. It is effectively the same as "an apk open in APK Editor Studio", just that the assets path is manually specified instead of being automatically found from unpacked APKs.
+- **Automatically create levels and rooms**: When enabled, Shatter will create the level XML and room Lua files associated with a segment exported with "Auto Export to APK" if they don’t exist.
+- **Enable export and import warnings**: If ticked, Shatter will show warnings for common problems with segments that may cause them not to work properly.
+- **Compress exported segments in auto export**: If ticked, Shatter will compress segments exported with “Auto Export to APK”.
+- **Apply templates at export time**: Enables solving templates at export time using the open APK or default asset folder, instead of leaving Smash Hit to do it at run time and requiring the templates to be in templates.xml.mp3.
+
+Interface
+=========
+
+.. image:: images/Preferences_Interface.png
+
+- **Compact UI mode**: Disable drawing the pretty, organised boxes around everything.
+- **Limit UI to classic Smash Hit features**: Disables any extra features that Shatter has added. Currently this option does not have any affect for new users.
+
+Tools
+=====
+
+.. image:: images/Preferences_Tools.png
+
+This section allows you to specify the paths to tools that Shatter can integrate with. See :doc:`tool_setup` for more information.
+
+Mesh Baking
+===========
+
+.. image:: images/Preferences_MeshBaker.png
+
+The mesh baking section allows you to choose which mesh baker to use and configure options for it.
+
+The following mesh bakers are available:
+
+- **Yorshex's Smash Hit Mesh Baker**: A mesh baker written by yorshex. This is the most accurate to Smash Hit as well as fast, and it is currently the default, but is only available on Windows and Linux.
+- **Stonehack**: The traditional "stone hack" from before there were good mesh bakers. Uses a stone obstacle to simulate meshes.
+- **Custom command**: Allows you to run a custom command for mesh baking. See below for how to configure it.
+- **None**: Do not bake any meshes.
+
+Custom Command
+--------------
+
+The custom command allows you to run a custom command instead of a tool with a predetermined command line usage. For example:
+
+.. code:: bash
+   
+   mymeshbaker --input $INPUT --output $OUTPUT --templates $TEMPLATE
+
+Note that variables use "dumb" find and replace so something like ``$OUTPUT_FILE`` would resolve to ``/path/to/file.mesh.mp3_FILE``. 
+
+YipLoader Options
+=================
+
+This section allows you to configure how Smash Hit launches. See :doc:`yiploader` for more information.
+
+Quick Test
+==========
+
+Allows you to select the test server to use and set options for it. See :doc:`quick_test` for more information.
+

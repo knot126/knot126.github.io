@@ -1,0 +1,51 @@
+=========
+Exporting
+=========
+
+Once you have created a stage and saved it as a Blender file, you need to export it as a Smash Hit segment to play it. 
+
+Simple export to a file
+=======================
+
+Go to ``File`` → ``Export`` and then either:
+
+- → ``Segment (.xml.mp3)`` (or strike :kbd:`Shift` + :kbd:`Alt` + :kbd:`L`)
+- → ``Compressed Segment (.xml.gz.mp3)`` (or strike :kbd:`Shift` + :kbd:`Alt` + :kbd:`P`)
+
+Compressed segments will take less space in the APK, but they will be harder to edit by hand later. 
+
+Template Settings
+-----------------
+
+The "Template" option should be the full path to the ``templates.xml.mp3`` file in your Smash Hit APK, required to properly bake mesh files when the segment uses templates.
+
+If you aren't using templates with boxes or are using the stone hack, then this can be left blank.
+
+Shatter will automatically fill the templates feild under one of the following conditions:
+
+- You have a Smash Hit APK with a ``templates.xml`` open in APK Editor Studio.
+- You have manually set an assets folder in the Shatter options.
+
+Auto Export to APK
+==================
+
+Auto export to APK will automatically locate the assets folder of any APK open in APK Editor Studio (or set manually) and export your segment to it. You need to set the segment location information in the Scene tab first.
+
+To use it, go to either ``Shatter`` → ``Export to APK`` or strike :kbd:`Shift` + :kbd:`Alt` + :kbd:`R`.
+
+If you use multipule scenes in a blend file, you can export all of them at once using either ``Shatter`` → ``Extra features`` → ``Export all to APK`` or by striking :kbd:`Shift` + :kbd:`Alt` + :kbd:`Q`.
+
+.. tip:: You can use Auto Export to APK alongside YipLoader to quickly test
+         segments in the context of your entire mod on PC, without needing to
+         pull out a mobile device or run a heavy emulator.
+
+Quick Test Server
+=================
+
+.. note:: Consider using Auto Export to APK with YipLoader for testing. It lets
+          you see your full mod in context, without needing to switch between
+          devices to test a segment.
+
+By going to ``Shatter`` → ``Export to Quick Test`` server or pressing :kbd:`Shift` + :kbd:`Alt` + :kbd:`E`, you can export the files to a server for testing with a special mod of Smash Hit. 
+
+See the :doc:`quick_test` page for more information.
