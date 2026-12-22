@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="prev" title="Compatibility Modules" href="csm.html">
+<link rel="index" title="Index" href="genindex.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Third Party Licenses" href="third_party_licenses.html"><link rel="prev" title="Compatibility Modules" href="csm.html">
 
     <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
         <title>Changelog - YipLoader 0.2.0 documentation</title>
@@ -195,6 +195,7 @@
 <li class="toctree-l1"><a class="reference internal" href="mods.html">Creating Mods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="csm.html">Compatibility Modules</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="third_party_licenses.html">Third Party Licenses</a></li>
 </ul>
 
 </div>
@@ -248,14 +249,21 @@ YipLoader.</p>
 <a class="reference external" href="csm.html">Compatibility Modules</a>.</p></li>
 <li><p>Mods can now be loaded on PC as well. Please note that mods are always native
 libraries, so they will have to be rebuilt to work with PC.</p></li>
-<li><p>Removed <code class="docutils literal notranslate"><span class="pre">YipGetGameName()</span></code>, <code class="docutils literal notranslate"><span class="pre">YipGetAndroidAppStruct()</span></code>,
-<code class="docutils literal notranslate"><span class="pre">YipGetLeafInstance()</span></code>, and <code class="docutils literal notranslate"><span class="pre">YipGetModList()</span></code>. For the former three, you
+<li><p>Added Detours as a new hooking method: <a class="reference internal" href="mods.html#c.YipDetourFunction" title="YipDetourFunction"><code class="xref c c-func docutils literal notranslate"><span class="pre">YipDetourFunction()</span></code></a>,
+<a class="reference internal" href="mods.html#c.YipDetourFunctionAt" title="YipDetourFunctionAt"><code class="xref c c-func docutils literal notranslate"><span class="pre">YipDetourFunctionAt()</span></code></a>, <a class="reference internal" href="mods.html#c.YipDetourFunctionPointer" title="YipDetourFunctionPointer"><code class="xref c c-func docutils literal notranslate"><span class="pre">YipDetourFunctionPointer()</span></code></a> and
+<a class="reference internal" href="mods.html#c.YipDetourSwap" title="YipDetourSwap"><code class="xref c c-func docutils literal notranslate"><span class="pre">YipDetourSwap()</span></code></a></p></li>
+<li><p>Added support for PLT hooks: <a class="reference internal" href="mods.html#c.YipHookPLT" title="YipHookPLT"><code class="xref c c-func docutils literal notranslate"><span class="pre">YipHookPLT()</span></code></a></p></li>
+<li><p>On Android, YipLoader can now be built against NDK r10d’s default compilers
+instead of NDK r18c’s.</p></li>
+<li><p>Mods should no longer link against YipLoader directly. They should now instead
+include a header which declares function pointers to all exposed YipLoader
+functionality, which YipLoader will fill with the correct function addresses
+autoatmically.</p></li>
+<li><p>Removed <code class="docutils literal notranslate"><span class="pre">YipGetAndroidAppStruct()</span></code>, <code class="docutils literal notranslate"><span class="pre">YipGetLeafInstance()</span></code>,
+<code class="docutils literal notranslate"><span class="pre">YipGetGameName()</span></code> and <code class="docutils literal notranslate"><span class="pre">YipGetModList()</span></code>. For the former two, you
 can now use the YipModInfo struct that’s passed to <code class="docutils literal notranslate"><span class="pre">mod_init</span></code>. As for the
-mod list, the format of the mod list has changed internally from a linked
-list to an array and we are not confident about publishing an interface to it
-as it might change more.</p></li>
-<li><p>On Android, YipLoader is now built against NDK r10d’s default compilers
-instead of NDK r18c.</p></li>
+others, we are not confident about publishing an interface to those things
+right now.</p></li>
 </ul>
 </section>
 <section id="release-0-1-3">
@@ -287,7 +295,15 @@ when a game’s main library is not present.</p></li>
       <footer>
         
         <div class="related-pages">
-          
+          <a class="next-page" href="third_party_licenses.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">Third Party Licenses</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
           <a class="prev-page" href="csm.html">
               <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
               <div class="page-info">

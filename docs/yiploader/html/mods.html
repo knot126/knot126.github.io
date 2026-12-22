@@ -195,6 +195,7 @@
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Creating Mods</a></li>
 <li class="toctree-l1"><a class="reference internal" href="csm.html">Compatibility Modules</a></li>
 <li class="toctree-l1"><a class="reference internal" href="changes.html">Changelog</a></li>
+<li class="toctree-l1"><a class="reference internal" href="third_party_licenses.html">Third Party Licenses</a></li>
 </ul>
 
 </div>
@@ -256,8 +257,8 @@ $<span class="w"> </span>python<span class="w"> </span>yipsdktool<span class="w"
 <p>You will be asked for some basic information about your mod, then your mod files
 will be generated.</p>
 </section>
-<section id="data-types">
-<h2>Data Types<a class="headerlink" href="#data-types" title="Link to this heading">¶</a></h2>
+<section id="structures">
+<h2>Structures<a class="headerlink" href="#structures" title="Link to this heading">¶</a></h2>
 <dl class="c struct">
 <dt class="sig sig-object c" id="c.YipBuffer">
 <span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">YipBuffer</span></span></span><a class="headerlink" href="#c.YipBuffer" title="Link to this definition">¶</a><br /></dt>
@@ -356,11 +357,11 @@ currently only exist for the sake of forwards compatibility.</p>
 <dl class="c member">
 <dt class="sig sig-object c" id="c.YipModInfo.next">
 <a class="reference internal" href="#c.YipModInfo" title="YipModInfo"><span class="n"><span class="pre">YipModInfo</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">next</span></span></span><a class="headerlink" href="#c.YipModInfo.next" title="Link to this definition">¶</a><br /></dt>
-<dd><div class="admonition warning">
-<p class="admonition-title">Warning</p>
-<p>Do not modify this yourself.</p>
+<dd><div class="versionremoved">
+<p><span class="versionmodified removed">Removed in version 0.2.0: </span>YipLoader now keeps an array of pointers to <a class="reference internal" href="#c.YipModInfo" title="YipModInfo"><code class="xref c c-struct docutils literal notranslate"><span class="pre">YipModInfo</span></code></a>
+structures, making the linked list unneeded. This space could be reused
+in the future for book-keeping purposes.</p>
 </div>
-<p>Next mod in the chain</p>
 </dd></dl>
 
 <div class="admonition note">
@@ -370,14 +371,38 @@ to YipLoader and should generally not be accessed by mods.</p>
 </div>
 </dd></dl>
 
-<dl class="c type">
-<dt class="sig sig-object c" id="c.YipModConstructor">
-<span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">YipModConstructor</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.YipModConstructor" title="Link to this definition">¶</a><br /></dt>
-<dd><div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>You will probably never need to reference this type directly.</p>
-</div>
-<p>This is the interface of the <code class="docutils literal notranslate"><span class="pre">mod_init()</span></code> function.</p>
+<dl class="c struct">
+<dt class="sig sig-object c" id="c.YipModInit">
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">YipModInit</span></span></span><a class="headerlink" href="#c.YipModInit" title="Link to this definition">¶</a><br /></dt>
+<dd><p>This structure contains various information that a mod might like to know,
+like the <code class="docutils literal notranslate"><span class="pre">android_app</span></code> struct and the Leaf instance used to load the game.
+A pointer to a dynamically allocated structure of this type is passed to
+<code class="docutils literal notranslate"><span class="pre">mod_init()</span></code> and can be safely kept around as it is not freed by YipLoader.</p>
+<dl class="c member">
+<dt class="sig sig-object c" id="c.YipModInit.app">
+<span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="n"><span class="pre">android_app</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">app</span></span></span><a class="headerlink" href="#c.YipModInit.app" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Pointer to the app’s <code class="docutils literal notranslate"><span class="pre">android_app</span></code> structure. On PC, this may be mostly
+NULL pointers according to the compatibility module’s needs.</p>
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.YipModInit.leaf">
+<span class="n"><span class="pre">Leaf</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">leaf</span></span></span><a class="headerlink" href="#c.YipModInit.leaf" title="Link to this definition">¶</a><br /></dt>
+<dd><p>The Leaf instance used to load the main game.</p>
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.YipModInit.loader_version">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">loader_version</span></span></span><a class="headerlink" href="#c.YipModInit.loader_version" title="Link to this definition">¶</a><br /></dt>
+<dd><p>An integer encoding the version of YipLoader in use.</p>
+</dd></dl>
+
+<dl class="c member">
+<dt class="sig sig-object c" id="c.YipModInit.flags">
+<span class="n"><span class="pre">uint32_t</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">flags</span></span></span><a class="headerlink" href="#c.YipModInit.flags" title="Link to this definition">¶</a><br /></dt>
+<dd><p>A reserved flags field. This is currently unused and will be set to zero.</p>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="c enum">
@@ -400,10 +425,32 @@ program text (code) segment.</p>
 </dd></dl>
 
 </section>
+<section id="function-types">
+<h2>Function Types<a class="headerlink" href="#function-types" title="Link to this heading">¶</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You will probably never need to use these types directly.</p>
+</div>
+<dl class="c type">
+<dt class="sig sig-object c" id="c.YipModInitFunc">
+<span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">int</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">YipModInitFunc</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><a class="reference internal" href="#c.YipModInit" title="YipModInit"><span class="n"><span class="pre">YipModInit</span></span></a><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">info</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.YipModInitFunc" title="Link to this definition">¶</a><br /></dt>
+<dd><p>This is the interface of the <code class="docutils literal notranslate"><span class="pre">mod_init()</span></code> function. This is a function which,
+if present in your mod, will be called once on game startup.</p>
+</dd></dl>
+
+<dl class="c type">
+<dt class="sig sig-object c" id="c.YipModDestroyFunc">
+<span class="k"><span class="pre">typedef</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">(</span></span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">YipModDestroyFunc</span></span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">(</span></span><span class="kt"><span class="pre">void</span></span><span class="p"><span class="pre">)</span></span><a class="headerlink" href="#c.YipModDestroyFunc" title="Link to this definition">¶</a><br /></dt>
+<dd><p>This is the interface to the mod destroy function. Currently, it is unused,
+but in the future it is planned that YipLoader will attempt to call
+<code class="docutils literal notranslate"><span class="pre">mod_destroy()</span></code> for every mod just before the game exits.</p>
+</dd></dl>
+
+</section>
 <section id="functions">
 <h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
-<section id="modification">
-<h3>Modification<a class="headerlink" href="#modification" title="Link to this heading">¶</a></h3>
+<section id="hooking">
+<h3>Hooking<a class="headerlink" href="#hooking" title="Link to this heading">¶</a></h3>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.YipLookupSymbol">
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">YipLookupSymbol</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">symbol</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.YipLookupSymbol" title="Link to this definition">¶</a><br /></dt>
@@ -542,9 +589,31 @@ can be hooked safely.</p>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.YipDetourSwap">
 <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">YipDetourSwap</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">YipDetour</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">self</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.YipDetourSwap" title="Link to this definition">¶</a><br /></dt>
-<dd><p>Toggle the detour on and off.</p>
+<dd><p>Toggle the detour on and off. The default state for a detour is to be on.</p>
 </dd></dl>
 
+<dl class="c function">
+<dt class="sig sig-object c" id="c.YipHookPLT">
+<span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="sig-name descname"><span class="n"><span class="pre">YipHookPLT</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="kt"><span class="pre">char</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">symbol</span></span>, <span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="p"><span class="pre">*</span></span><span class="n"><span class="pre">hook</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.YipHookPLT" title="Link to this definition">¶</a><br /></dt>
+<dd><p>Hook the Procedure Linkage Table entry for the given symbol. This has the
+effect of redirecting all references to the given symbol to the given hook.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>symbol</strong> – Symbol name of function to hook</p></li>
+<li><p><strong>hook</strong> – Function that will be called instead of the original</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>Pointer to the original function in the PLT, or NULL if hooking was
+not successful</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="patching">
+<h3>Patching<a class="headerlink" href="#patching" title="Link to this heading">¶</a></h3>
 <dl class="c function">
 <dt class="sig sig-object c" id="c.YipPatch">
 <span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">YipPatch</span></span></span><span class="sig-paren">(</span><span class="n"><span class="pre">size_t</span></span><span class="w"> </span><span class="n"><span class="pre">vaddr</span></span>, <a class="reference internal" href="#c.YipBuffer" title="YipBuffer"><span class="n"><span class="pre">YipBuffer</span></span></a><span class="w"> </span><span class="n"><span class="pre">buffer</span></span><span class="sig-paren">)</span><a class="headerlink" href="#c.YipPatch" title="Link to this definition">¶</a><br /></dt>
@@ -691,7 +760,7 @@ a linear allocator.</p>
             <ul>
 <li><a class="reference internal" href="#">Creating Mods</a><ul>
 <li><a class="reference internal" href="#getting-started">Getting Started</a></li>
-<li><a class="reference internal" href="#data-types">Data Types</a><ul>
+<li><a class="reference internal" href="#structures">Structures</a><ul>
 <li><a class="reference internal" href="#c.YipBuffer"><code class="docutils literal notranslate"><span class="pre">YipBuffer</span></code></a><ul>
 <li><a class="reference internal" href="#c.YipBuffer.size"><code class="docutils literal notranslate"><span class="pre">size</span></code></a></li>
 <li><a class="reference internal" href="#c.YipBuffer.data"><code class="docutils literal notranslate"><span class="pre">data</span></code></a></li>
@@ -709,7 +778,13 @@ a linear allocator.</p>
 <li><a class="reference internal" href="#c.YipModInfo.next"><code class="docutils literal notranslate"><span class="pre">next</span></code></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#c.YipModConstructor"><code class="docutils literal notranslate"><span class="pre">YipModConstructor</span></code></a></li>
+<li><a class="reference internal" href="#c.YipModInit"><code class="docutils literal notranslate"><span class="pre">YipModInit</span></code></a><ul>
+<li><a class="reference internal" href="#c.YipModInit.app"><code class="docutils literal notranslate"><span class="pre">app</span></code></a></li>
+<li><a class="reference internal" href="#c.YipModInit.leaf"><code class="docutils literal notranslate"><span class="pre">leaf</span></code></a></li>
+<li><a class="reference internal" href="#c.YipModInit.loader_version"><code class="docutils literal notranslate"><span class="pre">loader_version</span></code></a></li>
+<li><a class="reference internal" href="#c.YipModInit.flags"><code class="docutils literal notranslate"><span class="pre">flags</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#c.YipMemoryRegion"><code class="docutils literal notranslate"><span class="pre">YipMemoryRegion</span></code></a><ul>
 <li><a class="reference internal" href="#c.YipMemoryRegion.YIP_MEMORY_REGION_PRE_SEGMENT"><code class="docutils literal notranslate"><span class="pre">YIP_MEMORY_REGION_PRE_SEGMENT</span></code></a></li>
 <li><a class="reference internal" href="#c.YipMemoryRegion.YIP_MEMORY_REGION_POST_SEGMENT"><code class="docutils literal notranslate"><span class="pre">YIP_MEMORY_REGION_POST_SEGMENT</span></code></a></li>
@@ -717,8 +792,13 @@ a linear allocator.</p>
 </li>
 </ul>
 </li>
+<li><a class="reference internal" href="#function-types">Function Types</a><ul>
+<li><a class="reference internal" href="#c.YipModInitFunc"><code class="docutils literal notranslate"><span class="pre">YipModInitFunc</span></code></a></li>
+<li><a class="reference internal" href="#c.YipModDestroyFunc"><code class="docutils literal notranslate"><span class="pre">YipModDestroyFunc</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#functions">Functions</a><ul>
-<li><a class="reference internal" href="#modification">Modification</a><ul>
+<li><a class="reference internal" href="#hooking">Hooking</a><ul>
 <li><a class="reference internal" href="#c.YipLookupSymbol"><code class="docutils literal notranslate"><span class="pre">YipLookupSymbol()</span></code></a></li>
 <li><a class="reference internal" href="#c.YipHookFunction"><code class="docutils literal notranslate"><span class="pre">YipHookFunction()</span></code></a></li>
 <li><a class="reference internal" href="#c.YipHookFunctionAt"><code class="docutils literal notranslate"><span class="pre">YipHookFunctionAt()</span></code></a></li>
@@ -727,6 +807,10 @@ a linear allocator.</p>
 <li><a class="reference internal" href="#c.YipDetourFunctionAt"><code class="docutils literal notranslate"><span class="pre">YipDetourFunctionAt()</span></code></a></li>
 <li><a class="reference internal" href="#c.YipDetourFunctionPointer"><code class="docutils literal notranslate"><span class="pre">YipDetourFunctionPointer()</span></code></a></li>
 <li><a class="reference internal" href="#c.YipDetourSwap"><code class="docutils literal notranslate"><span class="pre">YipDetourSwap()</span></code></a></li>
+<li><a class="reference internal" href="#c.YipHookPLT"><code class="docutils literal notranslate"><span class="pre">YipHookPLT()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#patching">Patching</a><ul>
 <li><a class="reference internal" href="#c.YipPatch"><code class="docutils literal notranslate"><span class="pre">YipPatch()</span></code></a></li>
 <li><a class="reference internal" href="#c.YipPatchv2"><code class="docutils literal notranslate"><span class="pre">YipPatchv2()</span></code></a></li>
 </ul>
