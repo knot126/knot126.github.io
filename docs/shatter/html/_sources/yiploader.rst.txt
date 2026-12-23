@@ -31,6 +31,42 @@ By default, YipLoader launches in a 720p window. You can change this by finding
 the *YipLoader Options* panel in Shatter Preferences and changing the resolution
 from there. You can also configure YipLoader to launch the game in full screen.
 
+Recommended Mods
+================
+
+These are some recommended mods that will make your testing experience much
+better.
+
+You can install mods by copying their DLL or SO files to the ``mods/x86`` folder
+the mod loader creates upon starting.
+
+Developer Keybinds
+------------------
+
+`Download here <https://github.com/knot126/Smash-Hit-Dev-Keybinds/releases>`__
+
+This mod re-enables the developer keybinds that are in the game, but normally
+inaccessible since Smash Hit doesn't process keyboard input without modding.
+
+With this mod installed, you can press:
+
+- :kbd:`N` - next room
+- :kbd:`B` - previous room
+- :kbd:`D` - add 10 streak
+- :kbd:`1` - add 10 balls
+- :kbd:`2` - give ball frenzy
+- :kbd:`3` - give nitro balls
+- :kbd:`4` - give slow motion
+- :kbd:`M` - go to menu
+- :kbd:`I` - play intro animation on main menu
+- :kbd:`H` - add 500 to best distance
+- :kbd:`K` - suicide
+- :kbd:`P` - pause game
+- :kbd:`R` - reload main menu (or restart level)
+- :kbd:`F` - fast forward (3x speed in game)
+- :kbd:`S` - stop camera
+- :kbd:`Tab` - toggle developer menu
+
 Troubleshooting
 ===============
 
@@ -39,5 +75,57 @@ YipLoader can't find the x86 binary
 
 This likely means you based your mod on version 1.4.3, which doesn't have the
 required x86 binary. Thankfully, version 1.4.2 is nearly identical, so you can
-`download the 1.4.2 APK <https://archive.org/download/smash-hit-apk/Smash%20Hit%201.4.2.apk>`__ and copy the x86 folder from it into your APK's ``lib``
-folder and it should work.
+`download the 1.4.2 APK <https://archive.org/download/smash-hit-apk/Smash%20Hit%201.4.2.apk>`__ and copy the x86 folder from it into your APK's ``lib`` folder and it should work.
+
+When fast forwarding, the audio is really loud and collision gets strange
+-------------------------------------------------------------------------
+
+This is a bug in the game, and not something we will fix. If a mod comes along
+that fixes it, we will add it to the recommended mods list.
+
+The game plays audio, but displays a black screen
+-------------------------------------------------
+
+If possible, try updating your graphics driver. If that doesn't work, the game
+might not be compatible with your combination of hardware and OS. Sorry.
+
+I'm getting hit by obstacles I've already destroyed
+---------------------------------------------------
+
+We suspect this is a bug that happens occasionally, but we don't really know what
+causes it so we can't fix it. If you notice this happening, please let us know.
+
+It may also happen this is just Smash Hit's collision detection being jank
+combined with slight floating point differences on x86 hardware as compared to
+ARM.
+
+The game crashes or freezes when trying to load a level
+-------------------------------------------------------
+
+This is most likely a symptom of what happens when Smash Hit tries to load a
+non-existent level or segment, and is not unique to YipLoader:
+
+- If you notice the game crash, it likely means the level doesn't exist. Try
+  checking your spelling.
+- If you notice the game freezes, it likely means the room isn't loading any
+  segments successfully and is stuck in an infinite loop trying to load them.
+  Again, check your spelling and ensure you have at least one valid segment
+  to avoid this problem.
+
+Also do note that if a room doesn't exist or the Lua init() function throws an
+error, Smash Hit will usually display a white void.
+
+I'm on Windows and the graphics look wrong, but the game is otherwise fine
+--------------------------------------------------------------------------
+
+Try updating your graphics driver. If you can't or it doesn't help, you are likely
+stuck with these issues as OpenGL drivers on Windows tend to be pretty hit or
+miss and there's really not much we can do about a defective driver.
+
+The game sometimes becomes corrupt or does strange things
+---------------------------------------------------------
+
+Keep in mind that YipLoader for PC is a beta, so there will probably be a lot of
+bugs to iron out. The best thing you can do is post videos of what's happening
+to the Smash Hit Lab discord, and tell us important information like your PCs
+specs and what you were doing before the bug started occurring.

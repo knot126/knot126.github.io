@@ -271,14 +271,91 @@ viewport → <code class="docutils literal notranslate"><span class="pre">Shatte
 the <em>YipLoader Options</em> panel in Shatter Preferences and changing the resolution
 from there. You can also configure YipLoader to launch the game in full screen.</p>
 </section>
+<section id="recommended-mods">
+<h2>Recommended Mods<a class="headerlink" href="#recommended-mods" title="Link to this heading">¶</a></h2>
+<p>These are some recommended mods that will make your testing experience much
+better.</p>
+<p>You can install mods by copying their DLL or SO files to the <code class="docutils literal notranslate"><span class="pre">mods/x86</span></code> folder
+the mod loader creates upon starting.</p>
+<section id="developer-keybinds">
+<h3>Developer Keybinds<a class="headerlink" href="#developer-keybinds" title="Link to this heading">¶</a></h3>
+<p><a class="reference external" href="https://github.com/knot126/Smash-Hit-Dev-Keybinds/releases">Download here</a></p>
+<p>This mod re-enables the developer keybinds that are in the game, but normally
+inaccessible since Smash Hit doesn’t process keyboard input without modding.</p>
+<p>With this mod installed, you can press:</p>
+<ul class="simple">
+<li><p><kbd class="kbd docutils literal notranslate">N</kbd> - next room</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">B</kbd> - previous room</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">D</kbd> - add 10 streak</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">1</kbd> - add 10 balls</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">2</kbd> - give ball frenzy</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">3</kbd> - give nitro balls</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">4</kbd> - give slow motion</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">M</kbd> - go to menu</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">I</kbd> - play intro animation on main menu</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">H</kbd> - add 500 to best distance</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">K</kbd> - suicide</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">P</kbd> - pause game</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">R</kbd> - reload main menu (or restart level)</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">F</kbd> - fast forward (3x speed in game)</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">S</kbd> - stop camera</p></li>
+<li><p><kbd class="kbd docutils literal notranslate">Tab</kbd> - toggle developer menu</p></li>
+</ul>
+</section>
+</section>
 <section id="troubleshooting">
 <h2>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">¶</a></h2>
 <section id="yiploader-can-t-find-the-x86-binary">
 <h3>YipLoader can’t find the x86 binary<a class="headerlink" href="#yiploader-can-t-find-the-x86-binary" title="Link to this heading">¶</a></h3>
 <p>This likely means you based your mod on version 1.4.3, which doesn’t have the
 required x86 binary. Thankfully, version 1.4.2 is nearly identical, so you can
-<a class="reference external" href="https://archive.org/download/smash-hit-apk/Smash%20Hit%201.4.2.apk">download the 1.4.2 APK</a> and copy the x86 folder from it into your APK’s <code class="docutils literal notranslate"><span class="pre">lib</span></code>
-folder and it should work.</p>
+<a class="reference external" href="https://archive.org/download/smash-hit-apk/Smash%20Hit%201.4.2.apk">download the 1.4.2 APK</a> and copy the x86 folder from it into your APK’s <code class="docutils literal notranslate"><span class="pre">lib</span></code> folder and it should work.</p>
+</section>
+<section id="when-fast-forwarding-the-audio-is-really-loud-and-collision-gets-strange">
+<h3>When fast forwarding, the audio is really loud and collision gets strange<a class="headerlink" href="#when-fast-forwarding-the-audio-is-really-loud-and-collision-gets-strange" title="Link to this heading">¶</a></h3>
+<p>This is a bug in the game, and not something we will fix. If a mod comes along
+that fixes it, we will add it to the recommended mods list.</p>
+</section>
+<section id="the-game-plays-audio-but-displays-a-black-screen">
+<h3>The game plays audio, but displays a black screen<a class="headerlink" href="#the-game-plays-audio-but-displays-a-black-screen" title="Link to this heading">¶</a></h3>
+<p>If possible, try updating your graphics driver. If that doesn’t work, the game
+might not be compatible with your combination of hardware and OS. Sorry.</p>
+</section>
+<section id="i-m-getting-hit-by-obstacles-i-ve-already-destroyed">
+<h3>I’m getting hit by obstacles I’ve already destroyed<a class="headerlink" href="#i-m-getting-hit-by-obstacles-i-ve-already-destroyed" title="Link to this heading">¶</a></h3>
+<p>We suspect this is a bug that happens occasionally, but we don’t really know what
+causes it so we can’t fix it. If you notice this happening, please let us know.</p>
+<p>It may also happen this is just Smash Hit’s collision detection being jank
+combined with slight floating point differences on x86 hardware as compared to
+ARM.</p>
+</section>
+<section id="the-game-crashes-or-freezes-when-trying-to-load-a-level">
+<h3>The game crashes or freezes when trying to load a level<a class="headerlink" href="#the-game-crashes-or-freezes-when-trying-to-load-a-level" title="Link to this heading">¶</a></h3>
+<p>This is most likely a symptom of what happens when Smash Hit tries to load a
+non-existent level or segment, and is not unique to YipLoader:</p>
+<ul class="simple">
+<li><p>If you notice the game crash, it likely means the level doesn’t exist. Try
+checking your spelling.</p></li>
+<li><p>If you notice the game freezes, it likely means the room isn’t loading any
+segments successfully and is stuck in an infinite loop trying to load them.
+Again, check your spelling and ensure you have at least one valid segment
+to avoid this problem.</p></li>
+</ul>
+<p>Also do note that if a room doesn’t exist or the Lua init() function throws an
+error, Smash Hit will usually display a white void.</p>
+</section>
+<section id="i-m-on-windows-and-the-graphics-look-wrong-but-the-game-is-otherwise-fine">
+<h3>I’m on Windows and the graphics look wrong, but the game is otherwise fine<a class="headerlink" href="#i-m-on-windows-and-the-graphics-look-wrong-but-the-game-is-otherwise-fine" title="Link to this heading">¶</a></h3>
+<p>Try updating your graphics driver. If you can’t or it doesn’t help, you are likely
+stuck with these issues as OpenGL drivers on Windows tend to be pretty hit or
+miss and there’s really not much we can do about a defective driver.</p>
+</section>
+<section id="the-game-sometimes-becomes-corrupt-or-does-strange-things">
+<h3>The game sometimes becomes corrupt or does strange things<a class="headerlink" href="#the-game-sometimes-becomes-corrupt-or-does-strange-things" title="Link to this heading">¶</a></h3>
+<p>Keep in mind that YipLoader for PC is a beta, so there will probably be a lot of
+bugs to iron out. The best thing you can do is post videos of what’s happening
+to the Smash Hit Lab discord, and tell us important information like your PCs
+specs and what you were doing before the bug started occurring.</p>
 </section>
 </section>
 </section>
@@ -342,8 +419,18 @@ folder and it should work.</p>
 <li><a class="reference internal" href="#installing-yiploader">Installing YipLoader</a></li>
 <li><a class="reference internal" href="#launching-the-game">Launching the Game</a></li>
 <li><a class="reference internal" href="#adjusting-settings">Adjusting Settings</a></li>
+<li><a class="reference internal" href="#recommended-mods">Recommended Mods</a><ul>
+<li><a class="reference internal" href="#developer-keybinds">Developer Keybinds</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#troubleshooting">Troubleshooting</a><ul>
 <li><a class="reference internal" href="#yiploader-can-t-find-the-x86-binary">YipLoader can’t find the x86 binary</a></li>
+<li><a class="reference internal" href="#when-fast-forwarding-the-audio-is-really-loud-and-collision-gets-strange">When fast forwarding, the audio is really loud and collision gets strange</a></li>
+<li><a class="reference internal" href="#the-game-plays-audio-but-displays-a-black-screen">The game plays audio, but displays a black screen</a></li>
+<li><a class="reference internal" href="#i-m-getting-hit-by-obstacles-i-ve-already-destroyed">I’m getting hit by obstacles I’ve already destroyed</a></li>
+<li><a class="reference internal" href="#the-game-crashes-or-freezes-when-trying-to-load-a-level">The game crashes or freezes when trying to load a level</a></li>
+<li><a class="reference internal" href="#i-m-on-windows-and-the-graphics-look-wrong-but-the-game-is-otherwise-fine">I’m on Windows and the graphics look wrong, but the game is otherwise fine</a></li>
+<li><a class="reference internal" href="#the-game-sometimes-becomes-corrupt-or-does-strange-things">The game sometimes becomes corrupt or does strange things</a></li>
 </ul>
 </li>
 </ul>
